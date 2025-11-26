@@ -1,0 +1,98 @@
+{
+
+  "name": "ora-chat",
+  "displayName": "Oracle Chat Participant",
+  "description": "Creates queries and other fun things with your Oracle database. Use chat to create tables, views, and run queries, right in your editor. Output the results as JSON or CSV.",
+  "version": "1.0.0",
+  "publisher":"nithin",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.90.0",
+    "oracle": ">=11.2.0.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/notnotnithin/ora-chat"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionDependencies": [
+    "github.copilot-chat"
+  ],
+  "activationEvents": [],
+  "enabledApiProposals": [
+    "chatVariableResolver"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "dba.orachat",
+        "name": "orachat",
+        "description": "Ask quetions about your Oracle database",
+        "commands": [
+          {
+            "name": "schema",
+            "description": "Helps you build out your database schema."
+          },
+          {
+            "name": "conn",
+            "description": "Change the connection"
+          },
+          {
+            "name": "help",
+            "description": "How to use this extension"
+          },
+          {
+            "name": "out",
+            "description": "Set the output format"
+          },
+          {
+            "name": "show",
+            "description": "Shows all tables. Or, pass in a table name to see the columns"
+          },
+          {
+            "name": "fix",
+            "description": "Fixes the last error encountered"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "oracle.run",
+        "title": "Execute the current query"
+      },
+      {
+        "command": "oracle.print",
+        "title": "Show the current SQL commands in the editor."
+      },
+      {
+        "command": "oracle.out",
+        "title": "Set the output format"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "",
+    "setup-db": "node setupDatabase.js",
+    "insert-data": "node insert-data.js",
+    "drop-db": "node dropDatabase.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.86.0",
+    "@vscode/test-cli": "^0.0.6",
+    "@vscode/test-electron": "^2.3.9",
+    "eslint": "^8.56.0",
+    "mocha": "^10.4.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@mrodrig/json-2-csv-cli": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "oracledb": "^6.7.0"
+  }
+}
